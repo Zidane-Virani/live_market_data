@@ -1,0 +1,32 @@
+// TradingViewWidget.jsx
+'use client';
+import React, { useRef, memo } from 'react';
+
+import useTradingView from '@/hooks/useTradingView';
+import { cn } from '@/lib/utils';
+
+interface TradingViewWidgetProps {
+  title?: string;
+  scriptUrl: string;
+  config: Record<string, unknown>;
+  height?: number;
+  className?: string;
+}
+
+
+const TradingViewWidget = ({ title, scriptUrl, config, height = 600, className }: TradingViewWidgetProps) => {
+  const container = useTradingView(scriptUrl, config, height);
+
+  return (
+    
+   <div className="w-full">
+    {title && <h3 className="font-semibold text-2xl text-gray-100 mb-5">{title}</h3>}
+     <div 
+      className={cn('tradingview-widget-container', className)}
+      ref={container}
+    />
+   </div>
+  );
+}
+
+export default memo(TradingViewWidget);
